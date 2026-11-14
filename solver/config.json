@@ -1,0 +1,36 @@
+{
+  "rules": {
+    "own_delivery_before_cp": false,
+    "max_vehicles_per_cp": null,
+    "enforce_satellite_vehicle_limit": true,
+    "second_vehicles_per_lsp": null
+  },
+  "parameters": {
+    "removal_fraction": 0.05,
+    "initial_temperature": 30.0,
+    "cooling_rate": 0.985,
+    "segment": 5,
+    "reaction": 0.1,
+    "reward_best": 12.0,
+    "reward_improved": 5.0,
+    "reward_accepted": 1.0,
+    "local_interval": 10,
+    "local_seconds": 0.5,
+    "neighbor_count": 5,
+    "related_exponent": 3.0,
+    "regret_order": 2
+  },
+  "search": {
+    "cache_entries": 16384,
+    "optimized_evaluation": true,
+    "exact_route_ordering": false
+  },
+  "group_seconds": 2.0,
+  "budgets": {
+    "150": 180,
+    "300": 600
+  },
+  "preparation_seconds": 15,
+  "presearch_exchange": false,
+  "cp_group_migration": true
+}

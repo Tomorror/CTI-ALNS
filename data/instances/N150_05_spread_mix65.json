@@ -1,0 +1,1731 @@
+{
+  "schema_version": "1.0",
+  "family": "N150",
+  "seed": 2026114155,
+  "geometry": {
+    "center": [
+      0,
+      0
+    ],
+    "radii": {
+      "R1_outer": 30,
+      "R2_middle": 20,
+      "R3_inner": 15
+    }
+  },
+  "costs": {
+    "distance_cost_per_unit": 1,
+    "first_echelon_vehicle_fixed_cost": 100,
+    "second_echelon_vehicle_fixed_cost": 50
+  },
+  "capacities": {
+    "first_echelon_vehicle": 75,
+    "second_echelon_vehicle": 28
+  },
+  "provenance": {
+    "base_seed": 2026114155,
+    "coordinate_seed": 2026115155,
+    "width": "spread",
+    "sigma": 5.0,
+    "centers": [
+      [
+        10.588151570153222,
+        0.45796911988533157
+      ],
+      [
+        -5.287733204279717,
+        9.68307889908042
+      ],
+      [
+        -5.11625601515382,
+        -10.157826719045604
+      ]
+    ],
+    "variant": "main",
+    "reference_case": "N150_05_spread_mix65",
+    "generation_rule": "regional_order_quotas",
+    "overlap_band": "high",
+    "regional_quotas": [
+      [
+        20,
+        15,
+        15
+      ],
+      [
+        15,
+        20,
+        15
+      ],
+      [
+        15,
+        15,
+        20
+      ]
+    ],
+    "assignment_seed": 2026116155,
+    "kde_bandwidth": 2.0,
+    "metrics": {
+      "orders_per_company": [
+        50,
+        50,
+        50
+      ],
+      "spatial_overlap": 0.6227224258853429,
+      "overlap_LSP1_LSP2": 0.6417904099713445,
+      "overlap_LSP1_LSP3": 0.6184719396830312,
+      "overlap_LSP2_LSP3": 0.6079049280016529,
+      "mean_own_station_by_company": [
+        12.375835150691575,
+        13.331430471320227,
+        13.29233024434906
+      ],
+      "median_own_station_by_company": [
+        12.010132544435537,
+        12.854568094329629,
+        14.106686110775652
+      ],
+      "p90_own_station_by_company": [
+        20.919315053444443,
+        24.504347567122725,
+        21.47635537561295
+      ],
+      "nearer_foreign_station_by_company": [
+        0.62,
+        0.62,
+        0.62
+      ],
+      "mean_distance_to_cloud_center": 6.857915503916541
+    }
+  },
+  "nodes": {
+    "depots": [
+      {
+        "id": "D1",
+        "x": 28.841323,
+        "y": 1.247473,
+        "radius": 28.868289,
+        "area": "I",
+        "lsp": "LSP1"
+      },
+      {
+        "id": "D2",
+        "x": -13.489129,
+        "y": 24.701757,
+        "radius": 28.144865,
+        "area": "I",
+        "lsp": "LSP2"
+      },
+      {
+        "id": "D3",
+        "x": -11.590898,
+        "y": -23.012595,
+        "radius": 25.766809,
+        "area": "I",
+        "lsp": "LSP3"
+      }
+    ],
+    "satellites": [
+      {
+        "id": "S1",
+        "x": 10.695088,
+        "y": -2.014385,
+        "radius": 10.883136,
+        "area": "III",
+        "lsp": "LSP1",
+        "capacity": 36
+      },
+      {
+        "id": "S2",
+        "x": 10.476073,
+        "y": 3.049192,
+        "radius": 10.910806,
+        "area": "III",
+        "lsp": "LSP1",
+        "capacity": 36
+      },
+      {
+        "id": "S3",
+        "x": -3.194229,
+        "y": 10.826299,
+        "radius": 11.287686,
+        "area": "III",
+        "lsp": "LSP2",
+        "capacity": 36
+      },
+      {
+        "id": "S4",
+        "x": -7.255799,
+        "y": 8.608358,
+        "radius": 11.25835,
+        "area": "III",
+        "lsp": "LSP2",
+        "capacity": 36
+      },
+      {
+        "id": "S5",
+        "x": -7.64818,
+        "y": -8.882557,
+        "radius": 11.721539,
+        "area": "III",
+        "lsp": "LSP3",
+        "capacity": 36
+      },
+      {
+        "id": "S6",
+        "x": -2.72839,
+        "y": -11.360538,
+        "radius": 11.683575,
+        "area": "III",
+        "lsp": "LSP3",
+        "capacity": 36
+      }
+    ],
+    "collaboration_points": [
+      {
+        "id": "O1",
+        "x": 5.315382,
+        "y": 3.584045,
+        "radius": 6.410824,
+        "area": "III"
+      },
+      {
+        "id": "O2",
+        "x": 0.045184,
+        "y": 6.650687,
+        "radius": 6.65084,
+        "area": "III"
+      },
+      {
+        "id": "O3",
+        "x": 5.327625,
+        "y": -3.028913,
+        "radius": 6.12845,
+        "area": "III"
+      },
+      {
+        "id": "O4",
+        "x": 0.06967,
+        "y": -6.57523,
+        "radius": 6.575599,
+        "area": "III"
+      },
+      {
+        "id": "O5",
+        "x": -5.212771,
+        "y": 3.10437,
+        "radius": 6.067132,
+        "area": "III"
+      },
+      {
+        "id": "O6",
+        "x": -5.200528,
+        "y": -3.508589,
+        "radius": 6.273411,
+        "area": "III"
+      }
+    ],
+    "customers": [
+      {
+        "id": "C1",
+        "x": 11.285094,
+        "y": -1.510539,
+        "radius": 11.38574,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C2",
+        "x": -9.774158,
+        "y": 8.141685,
+        "radius": 12.720896,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C3",
+        "x": 1.441835,
+        "y": -11.92877,
+        "radius": 12.015592,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C4",
+        "x": 16.682581,
+        "y": 7.700778,
+        "radius": 18.37418,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C5",
+        "x": -4.381327,
+        "y": 5.449077,
+        "radius": 6.992029,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C6",
+        "x": -3.341606,
+        "y": -6.503054,
+        "radius": 7.311364,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C7",
+        "x": 7.196312,
+        "y": 2.62107,
+        "radius": 7.65878,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C8",
+        "x": -0.65757,
+        "y": 12.922625,
+        "radius": 12.939344,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C9",
+        "x": -1.054535,
+        "y": -0.745969,
+        "radius": 1.29171,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C10",
+        "x": 15.730437,
+        "y": 3.875628,
+        "radius": 16.200838,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C11",
+        "x": 5.075177,
+        "y": 20.189266,
+        "radius": 20.817394,
+        "area": "I",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C12",
+        "x": -7.34443,
+        "y": -8.73439,
+        "radius": 11.411846,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C13",
+        "x": 10.743344,
+        "y": -1.588909,
+        "radius": 10.860206,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C14",
+        "x": -2.635221,
+        "y": 4.343537,
+        "radius": 5.080424,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C15",
+        "x": 1.446336,
+        "y": -12.959208,
+        "radius": 13.039669,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C16",
+        "x": 4.857597,
+        "y": -8.123512,
+        "radius": 9.465078,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C17",
+        "x": -5.618162,
+        "y": 4.426297,
+        "radius": 7.152332,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C18",
+        "x": 2.098477,
+        "y": -9.545863,
+        "radius": 9.773797,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C19",
+        "x": 7.801735,
+        "y": 1.969878,
+        "radius": 8.046582,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C20",
+        "x": -5.64059,
+        "y": 8.612539,
+        "radius": 10.295246,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C21",
+        "x": -0.767977,
+        "y": -15.08885,
+        "radius": 15.108381,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C22",
+        "x": 11.047729,
+        "y": 8.153284,
+        "radius": 13.730563,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C23",
+        "x": 1.983517,
+        "y": 6.116553,
+        "radius": 6.430129,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C24",
+        "x": -3.000006,
+        "y": 3.354625,
+        "radius": 4.500394,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C25",
+        "x": 8.949332,
+        "y": 0.664809,
+        "radius": 8.973991,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C26",
+        "x": 2.835902,
+        "y": 12.292043,
+        "radius": 12.614938,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C27",
+        "x": -9.996841,
+        "y": -12.457453,
+        "radius": 15.972632,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C28",
+        "x": 8.988245,
+        "y": 1.16264,
+        "radius": 9.063127,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C29",
+        "x": -14.865646,
+        "y": 10.657333,
+        "radius": 18.29115,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C30",
+        "x": -11.346433,
+        "y": -7.812082,
+        "radius": 13.775709,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C31",
+        "x": 10.68161,
+        "y": 9.577112,
+        "radius": 14.346354,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C32",
+        "x": -19.338459,
+        "y": 9.010156,
+        "radius": 21.334454,
+        "area": "I",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C33",
+        "x": 5.929117,
+        "y": -12.10918,
+        "radius": 13.482829,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C34",
+        "x": 4.43549,
+        "y": 6.742843,
+        "radius": 8.070905,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C35",
+        "x": 7.370686,
+        "y": 13.02799,
+        "radius": 14.968485,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C36",
+        "x": -6.930841,
+        "y": -14.592463,
+        "radius": 16.154768,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C37",
+        "x": 7.973503,
+        "y": -5.082947,
+        "radius": 9.45585,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C38",
+        "x": 2.899782,
+        "y": 12.068837,
+        "radius": 12.412315,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C39",
+        "x": 0.90239,
+        "y": -11.275317,
+        "radius": 11.31137,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C40",
+        "x": 2.114231,
+        "y": 1.319284,
+        "radius": 2.492084,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C41",
+        "x": -11.05665,
+        "y": 10.670919,
+        "radius": 15.366132,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C42",
+        "x": -13.820802,
+        "y": -6.848924,
+        "radius": 15.424731,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C43",
+        "x": 6.094348,
+        "y": -1.007596,
+        "radius": 6.177081,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C44",
+        "x": -11.495923,
+        "y": 4.997489,
+        "radius": 12.535196,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C45",
+        "x": -1.070682,
+        "y": -15.578852,
+        "radius": 15.615601,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C46",
+        "x": 3.537641,
+        "y": 0.7738,
+        "radius": 3.62128,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C47",
+        "x": 2.453397,
+        "y": 10.475098,
+        "radius": 10.75857,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C48",
+        "x": -4.468906,
+        "y": -18.525786,
+        "radius": 19.057174,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C49",
+        "x": -3.152158,
+        "y": -3.942978,
+        "radius": 5.048086,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C50",
+        "x": -11.668351,
+        "y": 11.264534,
+        "radius": 16.218512,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C51",
+        "x": -8.237157,
+        "y": -18.939184,
+        "radius": 20.652928,
+        "area": "I",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C52",
+        "x": 0.541163,
+        "y": 4.07916,
+        "radius": 4.1149,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C53",
+        "x": -0.889235,
+        "y": 6.746577,
+        "radius": 6.804928,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C54",
+        "x": -1.687188,
+        "y": -3.283759,
+        "radius": 3.691839,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C55",
+        "x": 5.185189,
+        "y": 7.073692,
+        "radius": 8.770593,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C56",
+        "x": 5.653327,
+        "y": 17.61047,
+        "radius": 18.495642,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C57",
+        "x": -1.781503,
+        "y": -2.75826,
+        "radius": 3.283558,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C58",
+        "x": 9.015843,
+        "y": 1.246934,
+        "radius": 9.101663,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C59",
+        "x": -11.784877,
+        "y": 7.075296,
+        "radius": 13.745659,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C60",
+        "x": -2.126803,
+        "y": -6.198137,
+        "radius": 6.552877,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C61",
+        "x": 13.047234,
+        "y": -5.842346,
+        "radius": 14.29557,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C62",
+        "x": -3.698935,
+        "y": 10.772993,
+        "radius": 11.390325,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C63",
+        "x": 0.673204,
+        "y": -7.187706,
+        "radius": 7.219163,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C64",
+        "x": 6.411207,
+        "y": -2.95327,
+        "radius": 7.058709,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C65",
+        "x": -4.419867,
+        "y": 6.962453,
+        "radius": 8.246877,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C66",
+        "x": -0.022156,
+        "y": 0.244746,
+        "radius": 0.245747,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C67",
+        "x": 15.619614,
+        "y": -3.822127,
+        "radius": 16.080454,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C68",
+        "x": 4.375159,
+        "y": 13.014453,
+        "radius": 13.730186,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C69",
+        "x": -8.251954,
+        "y": -20.411263,
+        "radius": 22.01623,
+        "area": "I",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C70",
+        "x": 6.132689,
+        "y": -2.742706,
+        "radius": 6.718059,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C71",
+        "x": 3.393499,
+        "y": 9.410798,
+        "radius": 10.003947,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C72",
+        "x": 4.510109,
+        "y": -5.975378,
+        "radius": 7.486403,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C73",
+        "x": 4.479555,
+        "y": -1.16646,
+        "radius": 4.628935,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C74",
+        "x": -2.044511,
+        "y": 12.81052,
+        "radius": 12.972642,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C75",
+        "x": -4.121863,
+        "y": -8.769685,
+        "radius": 9.690053,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C76",
+        "x": 18.434698,
+        "y": -2.954125,
+        "radius": 18.669894,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C77",
+        "x": -2.996646,
+        "y": 4.453053,
+        "radius": 5.367455,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C78",
+        "x": 10.035226,
+        "y": -7.835832,
+        "radius": 12.732086,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C79",
+        "x": 14.09915,
+        "y": -12.140732,
+        "radius": 18.606005,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C80",
+        "x": -6.890003,
+        "y": 10.181815,
+        "radius": 12.293962,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C81",
+        "x": -6.689137,
+        "y": -14.69667,
+        "radius": 16.147342,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C82",
+        "x": 11.952914,
+        "y": 2.056298,
+        "radius": 12.1285,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C83",
+        "x": -3.046403,
+        "y": 11.69708,
+        "radius": 12.087276,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C84",
+        "x": -8.088309,
+        "y": -17.880256,
+        "radius": 19.624584,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C85",
+        "x": 14.350372,
+        "y": 0.764573,
+        "radius": 14.370725,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C86",
+        "x": -9.244681,
+        "y": 18.313998,
+        "radius": 20.515035,
+        "area": "I",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C87",
+        "x": -2.366144,
+        "y": -17.009857,
+        "radius": 17.173639,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C88",
+        "x": 16.585084,
+        "y": 2.987375,
+        "radius": 16.851986,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C89",
+        "x": -4.762766,
+        "y": 13.426825,
+        "radius": 14.246528,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C90",
+        "x": -8.640052,
+        "y": -4.417308,
+        "radius": 9.703768,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C91",
+        "x": 21.3008,
+        "y": -6.478439,
+        "radius": 22.264192,
+        "area": "I",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C92",
+        "x": -10.547123,
+        "y": 6.256762,
+        "radius": 12.263314,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C93",
+        "x": -11.111151,
+        "y": -10.148673,
+        "radius": 15.048363,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C94",
+        "x": 9.885325,
+        "y": -8.615559,
+        "radius": 13.112876,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C95",
+        "x": -1.210993,
+        "y": 9.556616,
+        "radius": 9.633038,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C96",
+        "x": -0.543789,
+        "y": -11.034857,
+        "radius": 11.048248,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C97",
+        "x": 12.625712,
+        "y": -0.271759,
+        "radius": 12.628636,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C98",
+        "x": 7.490415,
+        "y": 7.251569,
+        "radius": 10.425525,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C99",
+        "x": -3.30247,
+        "y": -5.921756,
+        "radius": 6.780376,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C100",
+        "x": 9.691527,
+        "y": 8.506197,
+        "radius": 12.895002,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C101",
+        "x": -7.656342,
+        "y": 6.376014,
+        "radius": 9.96359,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C102",
+        "x": -11.912102,
+        "y": -6.625766,
+        "radius": 13.630809,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C103",
+        "x": 13.595013,
+        "y": 3.9613,
+        "radius": 14.160377,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C104",
+        "x": -9.807856,
+        "y": 10.557848,
+        "radius": 14.410489,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C105",
+        "x": -0.713978,
+        "y": -4.7431,
+        "radius": 4.796536,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C106",
+        "x": 9.34017,
+        "y": 0.28008,
+        "radius": 9.344368,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C107",
+        "x": 4.009991,
+        "y": 7.970813,
+        "radius": 8.922661,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C108",
+        "x": -8.18711,
+        "y": -2.725955,
+        "radius": 8.628998,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C109",
+        "x": -2.581905,
+        "y": 2.330426,
+        "radius": 3.478091,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C110",
+        "x": -3.373248,
+        "y": 10.064498,
+        "radius": 10.61475,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C111",
+        "x": -3.016884,
+        "y": -11.171268,
+        "radius": 11.571466,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C112",
+        "x": 21.748167,
+        "y": 3.981465,
+        "radius": 22.109609,
+        "area": "I",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C113",
+        "x": 0.563048,
+        "y": 12.401298,
+        "radius": 12.414073,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C114",
+        "x": -7.578102,
+        "y": -3.260447,
+        "radius": 8.249736,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C115",
+        "x": 9.225545,
+        "y": 2.884099,
+        "radius": 9.665853,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C116",
+        "x": -1.794695,
+        "y": 3.923076,
+        "radius": 4.3141,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C117",
+        "x": -4.497248,
+        "y": -3.047292,
+        "radius": 5.432424,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C118",
+        "x": 7.171188,
+        "y": -10.199792,
+        "radius": 12.468428,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C119",
+        "x": -17.974237,
+        "y": 11.914673,
+        "radius": 21.564615,
+        "area": "I",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C120",
+        "x": -12.788438,
+        "y": -5.011688,
+        "radius": 13.735398,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C121",
+        "x": 3.956471,
+        "y": -4.197013,
+        "radius": 5.767892,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C122",
+        "x": 1.078815,
+        "y": 6.954714,
+        "radius": 7.03789,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C123",
+        "x": -5.224906,
+        "y": -11.236227,
+        "radius": 12.391628,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C124",
+        "x": 15.293435,
+        "y": 1.298079,
+        "radius": 15.348425,
+        "area": "II",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C125",
+        "x": -4.426752,
+        "y": -2.175569,
+        "radius": 4.932467,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C126",
+        "x": -2.065031,
+        "y": -15.735405,
+        "radius": 15.870328,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C127",
+        "x": 7.273417,
+        "y": 6.662126,
+        "radius": 9.863393,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C128",
+        "x": -6.030962,
+        "y": 2.543721,
+        "radius": 6.545458,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C129",
+        "x": -1.723073,
+        "y": -13.641939,
+        "radius": 13.750327,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C130",
+        "x": 12.986469,
+        "y": 1.375927,
+        "radius": 13.059156,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C131",
+        "x": -9.404421,
+        "y": 17.741542,
+        "radius": 20.079976,
+        "area": "I",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C132",
+        "x": -6.31356,
+        "y": -13.573901,
+        "radius": 14.970365,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C133",
+        "x": 16.070273,
+        "y": 0.56445,
+        "radius": 16.080183,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C134",
+        "x": -1.536473,
+        "y": 2.42994,
+        "radius": 2.874954,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C135",
+        "x": -11.703306,
+        "y": -6.576308,
+        "radius": 13.424425,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C136",
+        "x": 2.181705,
+        "y": 7.416581,
+        "radius": 7.730816,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C137",
+        "x": -3.318416,
+        "y": 7.562258,
+        "radius": 8.258307,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C138",
+        "x": -5.11018,
+        "y": -9.416287,
+        "radius": 10.713562,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C139",
+        "x": 5.152368,
+        "y": 8.026104,
+        "radius": 9.53757,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C140",
+        "x": -5.325901,
+        "y": 4.2029,
+        "radius": 6.784511,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C141",
+        "x": 6.993763,
+        "y": -3.957924,
+        "radius": 8.036037,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C142",
+        "x": 16.942385,
+        "y": 0.961712,
+        "radius": 16.969658,
+        "area": "II",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C143",
+        "x": -1.186757,
+        "y": 9.510788,
+        "radius": 9.584544,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C144",
+        "x": -3.737452,
+        "y": -3.969232,
+        "radius": 5.451913,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C145",
+        "x": 4.429749,
+        "y": 0.775505,
+        "radius": 4.49712,
+        "area": "III",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C146",
+        "x": -6.803836,
+        "y": 9.768112,
+        "radius": 11.904125,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C147",
+        "x": -5.173661,
+        "y": -12.391263,
+        "radius": 13.427962,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 3
+      },
+      {
+        "id": "C148",
+        "x": 17.574648,
+        "y": 0.91705,
+        "radius": 17.598558,
+        "area": "II",
+        "lsp": "LSP3",
+        "demand": 1,
+        "cloud": 1
+      },
+      {
+        "id": "C149",
+        "x": -2.971271,
+        "y": 11.782685,
+        "radius": 12.151548,
+        "area": "III",
+        "lsp": "LSP1",
+        "demand": 1,
+        "cloud": 2
+      },
+      {
+        "id": "C150",
+        "x": 5.666099,
+        "y": -12.205089,
+        "radius": 13.456184,
+        "area": "III",
+        "lsp": "LSP2",
+        "demand": 1,
+        "cloud": 3
+      }
+    ]
+  },
+  "instance_id": "N150_05_spread_mix65"
+}
