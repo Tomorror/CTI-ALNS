@@ -12,6 +12,7 @@ Adaptive Large Neighborhood Search with Coupled Transfer Insertion for two-echel
 | Map, algorithm, and synthetic privacy seeds | `seeds/` |
 | Synthetic map and order-ownership construction | `scenarios/synthetic/` |
 | Five-city LaDe scenario construction | `scenarios/lade/` |
+| Archived formal run records | `records/` |
 | Reproduction instructions and scope | `REPRODUCIBILITY.md` |
 
 ## Quick start
