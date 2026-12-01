@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 results/
+.env
+.env.*
+local_data/
+scenarios/lade/inputs/
+private_input_mapping/

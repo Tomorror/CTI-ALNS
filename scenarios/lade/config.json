@@ -1,0 +1,31 @@
+{
+  "cities": {"cq": "Chongqing", "hz": "Hangzhou", "jl": "Jilin", "sh": "Shanghai", "yt": "Yantai"},
+  "calibration_month": 5,
+  "evaluation_months": [6, 7, 8, 9],
+  "dates_per_month": 3,
+  "orders_per_date": 150,
+  "coordinate_unit_m": 100,
+  "window_half_side_m": 5000,
+  "depot_offset_m": 1000,
+  "reference_length_m": 100,
+  "repeat_ids": [1, 2, 3],
+  "epsilons": [0.2, 0.4, 0.5, 1, 2],
+  "seed_roots": {
+    "calendar": 538376499,
+    "sampling": 1997462511,
+    "facilities": 811709413,
+    "ownership": 346776143,
+    "search": 1528707811,
+    "release": 23852508798146953827,
+    "bootstrap": 711521563
+  },
+  "stage": {
+    "reference_length": 1,
+    "fallback_seconds": 15,
+    "protected_initial_seconds": 15,
+    "search_seconds": 90,
+    "execution_seconds": 60,
+    "total_seconds": 180,
+    "offline_seconds": 1
+  }
+}
