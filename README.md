@@ -19,7 +19,7 @@ Adaptive Large Neighborhood Search with Coupled Transfer Insertion for two-echel
 
 [Open the interactive demo](https://tomorror.github.io/CTI-ALNS/) or download `docs/index.html` and open it directly in a browser. No installation or network access is needed for the local file.
 
-Drag customers, satellites, or CPs to see the resulting route choices and costs. The Chinese-language demo illustrates coupled transfer insertion on a small, fixed-fleet example. Its single-CP geometric preselection comparison is an illustrative rule, not the ALNS baseline used in the paper. The four-phase construction is simplified for this example; use the Python implementation and archived runs for the formal experiments.
+Drag customers, satellites, or CPs to see the resulting route choices and costs. The Chinese-language demo illustrates coupled transfer insertion on a small, fixed-fleet example. The ALNS panel illustrates geometric CP preselection, as used in the paper’s ALNS implementation, while the CTI-ALNS panel illustrates coupled transfer insertion. On the initial map, both panels’ selected CPs, routes, and route lengths have been checked against the formal implementations. For interactive dragging, the ALNS panel uses simplified insertion rather than the formal route reconstruction. The four-phase construction is simplified for this example; use the Python implementation and archived runs for the formal experiments.
 
 ## Quick start
 
