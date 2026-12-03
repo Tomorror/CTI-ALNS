@@ -20,12 +20,12 @@
 </section>
 <div class="summary"><h2>路线比较</h2><output id="saving" aria-live="polite"></output></div>
 <div class="compare">
-<section class="card result"><div class="bar"><h2>单 CP 几何预选</h2><span>先按几何距离预选一个 CP</span></div><canvas id="ordinary-map" class="map" aria-label="单 CP 几何预选路线"></canvas><div class="metric" id="ordinary-metric"></div><div id="ordinary-table"></div></section>
-<section class="card result"><div class="bar"><h2>转交耦合插入</h2><span>比较所有 CP 对双方路线的影响</span></div><canvas id="joint-map" class="map" aria-label="转交耦合插入路线"></canvas><div class="metric" id="joint-metric"></div><div id="joint-table"></div></section>
+<section class="card result"><div class="bar"><h2>ALNS（几何预选修复示意）</h2><span>先按几何距离预选一个 CP</span></div><canvas id="ordinary-map" class="map" aria-label="ALNS 几何预选修复示意路线"></canvas><div class="metric" id="ordinary-metric"></div><div id="ordinary-table"></div></section>
+<section class="card result"><div class="bar"><h2>CTI-ALNS（转交耦合插入示意）</h2><span>比较所有 CP 对双方路线的影响</span></div><canvas id="joint-map" class="map" aria-label="转交耦合插入路线"></canvas><div class="metric" id="joint-metric"></div><div id="joint-table"></div></section>
 <section class="card result"><div class="bar"><h2>四阶段启发式</h2><span>按卫星距离分配订单，固定 CP 后构造路线</span></div><canvas id="four-phase-map" class="map" aria-label="四阶段启发式路线"></canvas><div class="metric" id="four-phase-metric"></div><div id="four-phase-table"></div></section>
 </div>
 <p class="note">净节约＝原方案总路长 − 修复后总路长，负值表示路线变长。原方案的访问顺序固定，拖动节点后按新坐标重新计价。候选表的插入增量以移除 i 后的路线为基准。一级供货和启车费用固定，路长以示意距离单位计。</p>
-<details><summary>候选怎么计算</summary><p>单 CP 几何预选 按「A 站至 CP + CP 至 B 站 + 0.25 × CP 至 i」预选一个 CP。两侧随后采用相同的插入计价，保留既有客户相对顺序，枚举 CP 插入位置和接货后的配送位置，合并 A、B 的增量，与 A 自送比较。网页采用单订单、固定车队的简化规则。ALNS 可保留多个 CP 候选并重构路线，正式 CTI-ALNS 还包含完整的两级费用与约束检查。</p></details>
+<details><summary>候选怎么计算</summary><p>ALNS 示意按「A 站至 CP + CP 至 B 站 + 0.25 × CP 至 i」预选一个 CP；CTI-ALNS 示意比较各 CP 对双方路线的总影响。两侧采用相同的插入计价，保留既有客户相对顺序，枚举 CP 插入位置和接货后的配送位置，合并 A、B 的增量，与 A 自送比较。网页演示单订单、固定车队下的修复选择。初始地图中，两侧所选 CP、路线及路长均已与正式实现核对一致。拖动后的 ALNS 示意采用简化插入，不包含正式实现的路线重构；正式方法还考虑完整的两级费用与约束。</p></details>
 <details><summary>四阶段启发式怎么构造路线</summary><p>本例每家公司只有一个卫星站和一辆车，源卫星与车辆分配由订单归属确定。最终服务分给配对中距离客户更近的卫星站，配对 CP 按到两个卫星站的距离和选定。有订单转交时，车辆先配送自送订单，再访问 CP，接货后配送外来订单。访问顺序通过各段内的节点交换改善，CP 始终固定。为保证拖动时结果可重复，网页采用固定初始顺序和最佳改善交换。拖动其他客户也可能改变它们的配送公司。</p></details>
 </main>
 <script>
