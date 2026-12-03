@@ -15,6 +15,12 @@ Adaptive Large Neighborhood Search with Coupled Transfer Insertion for two-echel
 | Archived formal run records | `records/` |
 | Reproduction instructions and scope | `REPRODUCIBILITY.md` |
 
+## Interactive illustration
+
+[Open the interactive demo](https://tomorror.github.io/CTI-ALNS/) or download `docs/index.html` and open it directly in a browser. No installation or network access is needed for the local file.
+
+Drag customers, satellites, or CPs to see the resulting route choices and costs. The Chinese-language demo illustrates coupled transfer insertion on a small, fixed-fleet example. Its single-CP geometric preselection comparison is an illustrative rule, not the ALNS baseline used in the paper. The four-phase construction is simplified for this example; use the Python implementation and archived runs for the formal experiments.
+
 ## Quick start
 
 Use Python 3.13. Run commands from the repository root:

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTI-ALNS：转交耦合插入示意</title>
+<style>
+:root{color-scheme:light;--ink:#192b26;--sub:#4f635c;--line:#d6e0da;--paper:#fbfcfa;--accent:#18634e;--a:#954525;--b:#226b59;--cp:#9d303a}
+*{box-sizing:border-box}body{margin:0;background:#eaf0eb;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:35px 24px 48px}header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:19px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-.045em}h2{font-size:17px}header p,.note{color:var(--sub);font-size:13px}button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;color:var(--ink);font:inherit;white-space:nowrap}button:hover{border-color:var(--accent)}button:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.bar{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bar span{color:var(--sub);font-size:12px}.map{display:block;width:100%;height:clamp(280px,37vw,420px);background:#f7faf7;border-block:1px solid var(--line)}#editor{touch-action:none;cursor:grab}#editor.drag{cursor:grabbing}.legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 16px;font-size:12px;color:var(--sub)}.legend b{font-weight:700}.legend .a{color:var(--a)}.legend .b{color:var(--b)}.legend .cp{color:var(--cp)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 0 9px}.summary output{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}.result .map{height:clamp(205px,24vw,280px)}.metric{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.metric strong{font-variant-numeric:tabular-nums;font-size:23px}.metric span{font-size:12px;color:var(--sub)}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;border-top:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:16px}thead{color:var(--sub)}tr.chosen{background:#e6f2e9;color:#184f3f}tr.skipped{color:#606b65}.note{margin-top:13px}details{margin-top:9px;color:var(--sub);font-size:13px}summary{cursor:pointer}details p{margin-top:6px}@media(max-width:720px){main{padding:20px 12px 32px}.compare{grid-template-columns:1fr}.summary{flex-wrap:wrap}.result .map{height:240px}}
+.compare{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{flex-wrap:wrap}.result canvas{min-width:0}
+@media(max-width:900px){.compare{grid-template-columns:1fr}.result .map{height:250px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>CTI-ALNS：转交耦合插入示意</h1><p>拖动地图节点，查看 CP 选择与双方路线改动。</p></div><button id="reset" type="button">恢复初始地图</button></header>
+<section class="card">
+<div class="bar"><h2>原方案（移除订单前）</h2><span id="coord">拖动客户、卫星站或 CP</span><strong id="original-cost"></strong></div>
+<canvas id="editor" class="map" tabindex="0" aria-label="可拖动地图。方向键移动当前节点，Tab 前先按回车可切换节点"></canvas>
+<div class="legend"><span class="a"><b>●</b> 公司 A</span><span class="b"><b>●</b> 公司 B</span><span><b>△</b> 卫星站</span><span class="cp"><b>★</b> CP</span><span><b>◎</b> 订单 i，原方案由 A 自送</span></div>
+</section>
+<div class="summary"><h2>路线比较</h2><output id="saving" aria-live="polite"></output></div>
+<div class="compare">
+<section class="card result"><div class="bar"><h2>单 CP 几何预选</h2><span>先按几何距离预选一个 CP</span></div><canvas id="ordinary-map" class="map" aria-label="单 CP 几何预选路线"></canvas><div class="metric" id="ordinary-metric"></div><div id="ordinary-table"></div></section>
+<section class="card result"><div class="bar"><h2>转交耦合插入</h2><span>比较所有 CP 对双方路线的影响</span></div><canvas id="joint-map" class="map" aria-label="转交耦合插入路线"></canvas><div class="metric" id="joint-metric"></div><div id="joint-table"></div></section>
+<section class="card result"><div class="bar"><h2>四阶段启发式</h2><span>按卫星距离分配订单，固定 CP 后构造路线</span></div><canvas id="four-phase-map" class="map" aria-label="四阶段启发式路线"></canvas><div class="metric" id="four-phase-metric"></div><div id="four-phase-table"></div></section>
+</div>
+<p class="note">净节约＝原方案总路长 − 修复后总路长，负值表示路线变长。原方案的访问顺序固定，拖动节点后按新坐标重新计价。候选表的插入增量以移除 i 后的路线为基准。一级供货和启车费用固定，路长以示意距离单位计。</p>
+<details><summary>候选怎么计算</summary><p>单 CP 几何预选 按「A 站至 CP + CP 至 B 站 + 0.25 × CP 至 i」预选一个 CP。两侧随后采用相同的插入计价，保留既有客户相对顺序，枚举 CP 插入位置和接货后的配送位置，合并 A、B 的增量，与 A 自送比较。网页采用单订单、固定车队的简化规则。ALNS 可保留多个 CP 候选并重构路线，正式 CTI-ALNS 还包含完整的两级费用与约束检查。</p></details>
+<details><summary>四阶段启发式怎么构造路线</summary><p>本例每家公司只有一个卫星站和一辆车，源卫星与车辆分配由订单归属确定。最终服务分给配对中距离客户更近的卫星站，配对 CP 按到两个卫星站的距离和选定。有订单转交时，车辆先配送自送订单，再访问 CP，接货后配送外来订单。访问顺序通过各段内的节点交换改善，CP 始终固定。为保证拖动时结果可重复，网页采用固定初始顺序和最佳改善交换。拖动其他客户也可能改变它们的配送公司。</p></details>
+</main>
+<script>
+"use strict";
+const initial = {
+  S1:[0,0], A1:[10,0], A2:[5,-1], S2:[0,4], B1:[10,4], B2:[5,5],
+  i:[8,4.4], O1:[0.6,2], O2:[5,2],
+};
+const routes = [["S1","A1","A2","S1"],["S2","B1","B2","S2"]];
+const originalRoutes = [["S1","i","A1","A2","S1"],routes[1]];
+const cps = ["O1","O2"];
+const colors = {A:"#954525", B:"#226b59", cp:"#9d303a", ink:"#192b26"};
+const bounds = [-2,13,-3,7];
+let points = structuredClone(initial);
+let selected = null;
+let pointer = null;
+const get = id => document.getElementById(id);
+const editor = get("editor");
+const distance = (p,a,b) => Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]);
+const length = (p,r) => r.slice(1).reduce((sum,n,k)=>sum+distance(p,r[k],n),0);
+const insert = (r,k,n) => [...r.slice(0,k),n,...r.slice(k)];
+
+function bestInsertion(p, route, id, start=1) {
+  let best;
+  for(let k=start;k<route.length;k++){
+    const candidate=insert(route,k,id);
+    const cost=length(p,candidate);
+    if(!best || cost<best.cost-1e-10)best={route:candidate,cost};
+  }
+  return best;
+}
+function improveSegmentBySwap(p, start, stops, end) {
+  let route = [start, ...stops, end];
+  let cost = length(p, route);
+  while (true) {
+    let next = route, nextCost = cost;
+    for (let i = 1; i < route.length - 2; i++) {
+      for (let j = i + 1; j < route.length - 1; j++) {
+        const candidate = [...route];
+        [candidate[i], candidate[j]] = [candidate[j], candidate[i]];
+        const value = length(p, candidate);
+        if (value < nextCost - 1e-9) {
+          next = candidate;
+          nextCost = value;
+        }
+      }
+    }
+    if (next === route) return route;
+    route = next;
+    cost = nextCost;
+  }
+}
+function solveFourPhase(p, base) {
+  const satellites = ["S1", "S2"];
+  const orders = [["A1", "A2", "i"], ["B1", "B2"]];
+  const own = [[], []], outgoing = [[], []];
+  orders.forEach((ids, owner) => ids.forEach(id => {
+    const other = 1 - owner;
+    const transfers = distance(p, id, satellites[other]) < distance(p, id, satellites[owner]);
+    (transfers ? outgoing : own)[owner].push(id);
+  }));
+  const cpScore = cp => satellites.reduce((sum, sat) => sum + distance(p, sat, cp), 0);
+  const pairCP = cps.reduce((best, cp) => cpScore(cp) < cpScore(best) ? cp : best);
+  const cp = outgoing.some(ids => ids.length) ? pairCP : null;
+  const paths = satellites.map((sat, k) => {
+    if (!cp) return improveSegmentBySwap(p, sat, own[k], sat);
+    const before = improveSegmentBySwap(p, sat, own[k], cp);
+    const after = improveSegmentBySwap(p, cp, outgoing[1-k], sat);
+    return [...before, ...after.slice(1)];
+  });
+  return {cp, pairCP, outgoing, routes:paths, a:length(p, paths[0])-base[0],
+          b:length(p, paths[1])-base[1], label:outgoing[0].includes("i") ? "经 "+cp+" 交给 B" : "A 自送 i"};
+}
+function solve(p){
+  const base=routes.map(r=>length(p,r));
+  const self=bestInsertion(p,routes[0],"i");
+  const own={label:"A 自送",cp:null,routes:[self.route,routes[1]],a:self.cost-base[0],b:0};
+  const transfers=cps.map(cp=>{
+    const drop=bestInsertion(p,routes[0],cp);
+    let pickup;
+    for(let k=1;k<routes[1].length;k++){
+      const candidate=bestInsertion(p,insert(routes[1],k,cp),"i",k+1);
+      if(!pickup || candidate.cost<pickup.cost-1e-10)pickup=candidate;
+    }
+    return {label:"经 "+cp+" 交给 B",cp,routes:[drop.route,pickup.route],
+            a:drop.cost-base[0],b:pickup.cost-base[1],
+            proxy:distance(p,"S1",cp)+distance(p,cp,"S2")+.25*distance(p,cp,"i")};
+  });
+  const preselected=transfers.reduce((a,b)=>b.proxy<a.proxy-1e-10?b:a);
+  const best=rows=>rows.reduce((a,b)=>b.a+b.b<a.a+a.b-1e-10?b:a);
+  const original=originalRoutes.reduce((sum,route)=>sum+length(p,route),0);
+  return {all:[own,...transfers],preselected,ordinary:best([own,preselected]),joint:best([own,...transfers]),
+          fourPhase:solveFourPhase(p,base),base:base[0]+base[1],original};
+}
+function projection(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const [xmin,xmax,ymin,ymax]=bounds;
+  const scale=Math.min((w-38)/(xmax-xmin),(h-36)/(ymax-ymin));
+  const left=(w-scale*(xmax-xmin))/2, top=(h-scale*(ymax-ymin))/2;
+  return {w,h,xy:([x,y])=>[left+(x-xmin)*scale,top+(ymax-y)*scale],
+          from:(x,y)=>[Math.max(xmin+.35,Math.min(xmax-.35,xmin+(x-left)/scale)),Math.max(ymin+.35,Math.min(ymax-.35,ymax-(y-top)/scale))]};
+}
+function plot(canvas, solution, editable){
+  const map=projection(canvas);
+  const {w,h,xy}=map;
+  const ratio=window.devicePixelRatio || 1;
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  const ctx=canvas.getContext("2d");
+  ctx.scale(ratio,ratio);
+  for(let x=-2;x<=13;x++)line([x,-3],[x,7],"#e4ebe5",1);
+  for(let y=-3;y<=7;y++)line([-2,y],[13,y],"#e4ebe5",1);
+  function line(a,b,color,width){
+    ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+  (solution?.routes ?? routes).forEach((route,k)=>{
+    const color=k===0?colors.A:colors.B;
+    route.slice(1).forEach((node,index)=>line(points[route[index]],points[node],color,editable?1.5:2));
+    ctx.setLineDash([]);
+    if(!editable)route.slice(1).forEach((node,index)=>{
+      if(node!==solution.cp && node!=="i")return;
+      const a=xy(points[route[index]]), b=xy(points[node]);
+      const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<16)return;
+      const ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d;
+      const x=b[0]-10*ux,y=b[1]-10*uy;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7*ux+4*uy,y-7*uy-4*ux);
+      ctx.lineTo(x-7*ux-4*uy,y-7*uy+4*ux);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+    });
+  });
+  Object.entries(points).forEach(([id,p])=>{
+    const [x,y]=xy(p), cp=id[0]==="O", sat=id[0]==="S", target=id==="i";
+    const color=cp?colors.cp:(id[0]==="B"||id==="S2")?colors.B:colors.A;
+    const size=cp?9:sat?7:target?7:5;
+    if(editable && id===selected){
+      ctx.beginPath();ctx.arc(x,y,size+5,0,Math.PI*2);ctx.strokeStyle="#526c60";ctx.lineWidth=1.4;ctx.stroke();
+    }
+    ctx.beginPath();
+    if(cp||sat){
+      const count=cp?10:3;
+      for(let k=0;k<count;k++){
+        const theta=-Math.PI/2+2*Math.PI*k/count,r=cp&&k%2?size*.43:size;
+        if(k===0)ctx.moveTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
+        else ctx.lineTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
+      }
+      ctx.closePath();
+    }else ctx.arc(x,y,size,0,Math.PI*2);
+    ctx.fillStyle=(cp&&solution?.cp!==id)||target?"#fff":color;
+    ctx.strokeStyle=color;ctx.lineWidth=target?2:1.4;ctx.fill();ctx.stroke();
+    if(target){ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+    ctx.font=(target?"bold ":"")+"12px Segoe UI";ctx.lineWidth=3;ctx.strokeStyle="#f7faf7";
+    const offset=id==="i"?15:-9;
+    ctx.strokeText(id,x+9,y+offset);ctx.fillStyle=colors.ink;ctx.fillText(id,x+9,y+offset);
+  });
+}
+const format = x => (Math.abs(x)<.005?0:x).toFixed(2);
+const delta = x => (x>=-.005?"+":"")+format(x);
+function showResult(name, result, chosen, limited){
+  plot(get(name+"-map"),chosen,false);
+  const total=result.base+chosen.a+chosen.b;
+  const saving=result.original-total;
+  const percentage=result.original>1e-10?"（"+delta(100*saving/result.original)+"%）":"";
+  get(name+"-metric").innerHTML="<div>"+chosen.label+" <span>· 总路长 "+format(total)+"</span></div><div><span>相对原方案净节约 </span><strong style='color:"+ (saving<-.005?"var(--cp)":"var(--accent)") +"'>"+delta(saving)+"</strong><span>"+percentage+"</span></div>";
+  if (name==="four-phase") {
+    const [fromA,fromB]=chosen.outgoing.map(ids=>ids.length?ids.join("、"):"无");
+    get(name+"-table").innerHTML="<table><tbody><tr><th scope='row'>卫星站配对</th><td>S1 ↔ S2</td></tr>"+
+      "<tr><th scope='row'>配对 CP</th><td>"+chosen.pairCP+(chosen.cp?"":"（未使用）")+"</td></tr>"+
+      "<tr><th scope='row'>A 转交给 B</th><td>"+fromA+"</td></tr>"+
+      "<tr><th scope='row'>B 转交给 A</th><td>"+fromB+"</td></tr></tbody></table>";
+    return;
+  }
+  get(name+"-table").innerHTML="<table><thead><tr><th scope='col'>候选</th><th scope='col'>A 增量</th><th scope='col'>B 增量</th><th scope='col'>合计</th></tr></thead><tbody>"+result.all.map(row=>{
+    const skipped=limited&&row.cp&&row!==result.preselected;
+    return "<tr class='"+(row===chosen?"chosen":skipped?"skipped":"")+"'><td>"+row.label+(row===chosen?" · 选中":"")+"</td>"+(skipped?"<td colspan='3'>未进入路线评价</td>":"<td>"+delta(row.a)+"</td><td>"+delta(row.b)+"</td><td>"+delta(row.a+row.b)+"</td>")+"</tr>";
+  }).join("")+"</tbody></table>";
+}
+function render(){
+  const result=solve(points);
+  plot(editor,{routes:originalRoutes,cp:null},true);
+  get("original-cost").textContent="原方案总路长 "+format(result.original);
+  showResult("ordinary",result,result.ordinary,true);
+  showResult("joint",result,result.joint,false);
+  showResult("four-phase",result,result.fourPhase,false);
+  const gain=result.ordinary.a+result.ordinary.b-result.joint.a-result.joint.b;
+  get("saving").textContent=gain>.005?"联合评估少走 "+format(gain)+" 个单位":"两种修复的总路长相同";
+  get("coord").textContent=selected?selected+"  ("+points[selected].map(format).join(", ")+")":"拖动客户、卫星站或 CP";
+}
+editor.addEventListener("pointerdown",event=>{
+  const rect=editor.getBoundingClientRect(), map=projection(editor);
+  const click=[event.clientX-rect.left,event.clientY-rect.top];
+  const hits=Object.keys(points).map(id=>[id,Math.hypot(...map.xy(points[id]).map((v,k)=>v-click[k]))]).sort((a,b)=>a[1]-b[1]);
+  if(hits[0][1]>18)return;
+  selected=hits[0][0];pointer=event.pointerId;editor.setPointerCapture(pointer);editor.classList.add("drag");render();
+});
+editor.addEventListener("pointermove",event=>{
+  if(event.pointerId!==pointer)return;
+  const rect=editor.getBoundingClientRect();
+  points[selected]=projection(editor).from(event.clientX-rect.left,event.clientY-rect.top);
+  render();
+});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])editor.addEventListener(event,e=>{
+  if(e.pointerId===pointer){pointer=null;editor.classList.remove("drag");}
+});
+editor.addEventListener("keydown",event=>{
+  const ids=Object.keys(points);
+  if(event.key==="Enter"){selected=ids[(ids.indexOf(selected)+1)%ids.length];render();return;}
+  const move={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[event.key];
+  if(!selected||!move)return;
+  event.preventDefault();
+  const map=projection(editor);
+  points[selected]=map.from(...map.xy(points[selected].map((v,i)=>v+move[i])));
+  render();
+});
+get("reset").addEventListener("click",()=>{points=structuredClone(initial);selected=null;render();});
+new ResizeObserver(render).observe(editor);
+render();
+</script>
+</body></html>
